@@ -1,0 +1,293 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of a professional web designer and developer with over 12 years of experience in creating responsive, user-friendly websites.">
+    <title>Web Designer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for hover effects and smooth scrolling */
+        body {
+            scroll-behavior: smooth;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        .project-card img {
+            max-height: 200px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Header -->
+    <header class="bg-gray-900 text-white py-6 sticky top-0 z-10 shadow-md">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Web Designer Portfolio</h1>
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="#home" class="hover:text-blue-400">Home</a></li>
+                    <li><a href="#about" class="hover:text-blue-400">About</a></li>
+                    <li><a href="#portfolio" class="hover:text-blue-400">Portfolio</a></li>
+                    <li><a href="#skills" class="hover:text-blue-400">Skills</a></li>
+                    <li><a href="#contact" class="hover:text-blue-400">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-blue-600 text-white py-20 text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-4">Crafting User-Friendly Websites for Over 12 Years</h2>
+            <p class="text-lg mb-6">Specializing in responsive design, modern frameworks, and pixel-perfect interfaces.</p>
+            <a href="#portfolio" class="bg-white text-blue-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-200">View My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">About Me</h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/3 mb-6 md:mb-0">
+                    <img src="https://via.placeholder.com/300x300?text=Your+Photo" alt="Web Designer" class="rounded-full mx-auto">
+                </div>
+                <div class="md:w-2/3 md:pl-8">
+                    <p class="text-lg mb-4">
+                        I am a passionate web designer and developer with over 12 years of experience creating responsive, user-friendly websites. 
+                        Specializing in HTML5, CSS3, Bootstrap, Tailwind CSS, and WordPress, I deliver pixel-perfect designs that prioritize usability and accessibility. 
+                        My work spans diverse industries, from education to e-commerce, with a focus on modern frameworks and cross-device compatibility.
+                    </p>
+                    <p class="text-lg">
+                        Based in [Your City], I thrive on turning ideas into visually stunning and functional digital experiences. Let’s create something amazing together!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Portfolio</h2>
+            <h3 class="text-2xl font-semibold mb-4">Active Projects</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Patient ERP -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Patient+ERP" alt="Patient ERP" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Patient ERP (Ongoing)</h4>
+                    <p class="text-gray-600 mb-2">Designed a responsive, user-friendly interface for a healthcare ERP system using HTML5, CSS3, and Bootstrap.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3, Bootstrap, Figma</p>
+                    <a href="https://patienterp.com/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+                <!-- Scrap Port -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Scrap+Port" alt="Scrap Port" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Scrap Port (Ongoing)</h4>
+                    <p class="text-gray-600 mb-2">A dynamic platform for scrap management with modern design and intuitive navigation.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3, Tailwind CSS</p>
+                    <a href="http://43.224.137.92/~silitest1/designer/scrapport/html/index.html" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+            </div>
+            <h3 class="text-2xl font-semibold mb-4">Completed Projects</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Skillberry -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Skillberry" alt="Skillberry" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Skillberry</h4>
+                    <p class="text-gray-600 mb-2">A sleek educational platform with modern design and seamless navigation.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: WordPress, HTML5, CSS3</p>
+                    <a href="https://www.skillberry.no/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+                <!-- Genius EduSoft -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Genius+EduSoft" alt="Genius EduSoft" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Genius EduSoft</h4>
+                    <p class="text-gray-600 mb-2">An educational software website with clean design and robust functionality.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3, Bootstrap</p>
+                    <a href="https://www.geniusedusoft.com/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+                <!-- Genius Edu ERP -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Genius+Edu+ERP" alt="Genius Edu ERP" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Genius Edu ERP</h4>
+                    <p class="text-gray-600 mb-2">A robust ERP system for educational institutions, designed for scalability.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3, WordPress</p>
+                    <a href="https://www.geniuseduerp.com/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+                <!-- Put Pocket -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Put+Pocket" alt="Put Pocket" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Put Pocket</h4>
+                    <p class="text-gray-600 mb-2">A modern financial platform with a responsive and engaging UI.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3, Tailwind CSS</p>
+                    <a href="https://putpocketi.com/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+                <!-- Silicon Info -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Silicon+Info" alt="Silicon Info" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Silicon Info</h4>
+                    <p class="text-gray-600 mb-2">A corporate IT services website with a professional and clean design.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3, Bootstrap</p>
+                    <a href="https://www.siliconinfo.com/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+                <!-- Aparajita Energy -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Aparajita+Energy" alt="Aparajita Energy" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Aparajita Energy</h4>
+                    <p class="text-gray-600 mb-2">An energy sector website with modern aesthetics and accessibility.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3, WordPress</p>
+                    <a href="https://aparajitaenergy.com/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+                <!-- AS Industries -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=AS+Industries" alt="AS Industries" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">AS Industries</h4>
+                    <p class="text-gray-600 mb-2">An industrial website with responsive layout and streamlined navigation.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3</p>
+                    <a href="http://asindustries.co.in/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+                <!-- Sujay Dehumidifier -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Sujay+Dehumidifier" alt="Sujay Dehumidifier" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Sujay Dehumidifier</h4>
+                    <p class="text-gray-600 mb-2">A product-focused website designed for clarity and user engagement.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3, WordPress</p>
+                    <a href="http://www.sujaydehumidifier.com/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+                <!-- Silicon Consultant -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Silicon+Consultant" alt="Silicon Consultant" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Silicon Consultant</h4>
+                    <p class="text-gray-600 mb-2">A consultancy website with professional design and optimized performance.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3, Bootstrap</p>
+                    <a href="https://www.siliconconsultant.com/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+                <!-- Hubcap, Tire & Wheels -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Hubcap+Tire+Wheels" alt="Hubcap, Tire & Wheels" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Hubcap, Tire & Wheels</h4>
+                    <p class="text-gray-600 mb-2">An e-commerce platform for automotive parts with a responsive UI.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3, WordPress</p>
+                    <a href="https://www.hubcap-tire-wheel.com/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+                <!-- Mark Engineering Services -->
+                <div class="project-card bg-white rounded-lg shadow-md p-6">
+                    <img src="https://via.placeholder.com/300x200?text=Mark+Engineering" alt="Mark Engineering Services" class="w-full rounded mb-4">
+                    <h4 class="text-xl font-semibold">Mark Engineering Services</h4>
+                    <p class="text-gray-600 mb-2">A service-oriented website with a clean and professional design.</p>
+                    <p class="text-sm text-gray-500 mb-2">Technologies: HTML5, CSS3</p>
+                    <a href="http://www.markengineeringservices.com/" target="_blank" class="text-blue-600 hover:underline">Visit Site</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Technical Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Web Development</h3>
+                    <ul class="list-disc pl-5 text-gray-600">
+                        <li>Table-based and Table-less (DIV) HTML Structures</li>
+                        <li>Responsive HTML Design, HTML5, CSS3</li>
+                        <li>Bootstrap and Tailwind CSS Frameworks</li>
+                        <li>PSD to HTML5 Conversion</li>
+                        <li>UI Design for Mobile and Web (Responsive Layouts)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">WordPress Integration</h3>
+                    <ul class="list-disc pl-5 text-gray-600">
+                        <li>Theme Customization and Development</li>
+                        <li>Plugin Setup and Configuration</li>
+                        <li>Page Building and Content Management</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Design Software</h3>
+                    <ul class="list-disc pl-5 text-gray-600">
+                        <li>Adobe Photoshop, Illustrator, Dreamweaver</li>
+                        <li>Figma (UI/UX Design)</li>
+                        <li>MS Office Suite, Various HTML Development Tools</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-900 text-white text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8">Get in Touch</h2>
+            <p class="text-lg mb-6">I’m available for freelance projects or full-time opportunities. Let’s create something amazing together!</p>
+            <p class="text-lg mb-4">Email: <a href="mailto:your.email@example.com" class="underline hover:text-blue-400">your.email@example.com</a></p>
+            <p class="text-lg mb-4">LinkedIn: <a href="https://www.linkedin.com/in/your-profile" target="_blank" class="underline hover:text-blue-400">Your LinkedIn Profile</a></p>
+            <a href="mailto:your.email@example.com" class="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700">Contact Me</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 [Your Name]. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
